@@ -11,7 +11,9 @@ export default function AssetTracker({ episodes }: { episodes: Episode[] }) {
             <h3 className="font-semibold">{episode.title_ko}</h3>
             <span className="text-xs px-2 py-1 rounded bg-zinc-200">{episode.status}</span>
           </div>
-          <p className="text-xs text-zinc-500 mt-1">생성일: {new Date().toLocaleDateString()}</p>
+          <p className="text-xs text-zinc-500 mt-1">
+            생성일: {episode.created_at ? new Date(episode.created_at).toLocaleDateString() : '-'}
+          </p>
           <div className="mt-3 flex flex-wrap gap-2">
             <button className="px-3 py-1 text-sm bg-zinc-800 text-white rounded" onClick={() => copy(episode.youtube_package?.title || episode.title_ko)}>제목 복사</button>
             <button className="px-3 py-1 text-sm bg-zinc-800 text-white rounded" onClick={() => copy(episode.youtube_package?.description_ko || '')}>설명문 복사</button>
