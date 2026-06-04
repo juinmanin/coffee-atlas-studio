@@ -1,0 +1,5 @@
+export interface World { world_id: string; title: string; premise: string; permanent_rules: string[]; prohibited_motifs: string[]; canon_version: string; }
+export interface Character { char_id: string; world_id: string; display_name_ko: string; display_name_en: string; visual_anchors: string[]; emotional_core: Record<string, unknown>; }
+export interface Episode { episode_id: string; album_id?: string; track_no?: number; title_ko: string; title_en?: string; world_id: string; story_ko?: string; emotion_breakdown?: Record<string, unknown>; music_design?: Record<string, unknown>; flow_music_prompt?: string; flow_video_prompt?: string; image_prompts?: string[]; youtube_package?: YouTubePackage; ai_attribution?: Record<string, unknown>; risk_flags?: string[]; status: 'DRAFT' | 'QA_PASSED' | 'RENDERED' | 'PUBLISHED'; created_at?: string; updated_at?: string; }
+export interface YouTubePackage { title: string; description_ko: string; description_en: string; tags: string[]; chapters: { timestamp: string; title: string }[]; }
+export interface QAResult { overall: 'GREEN' | 'YELLOW' | 'RED'; checks: Record<string, { status: 'GREEN' | 'YELLOW' | 'RED'; message: string }>; }
